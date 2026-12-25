@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E IA Systems — Soluções Inteligentes em Software & Automação</title>
+  <meta name="description" content="Ecossistema completo de aplicativos comerciais offline-first, cardápio digital SmartFood, PDV, impressão térmica 80 mm e automação sob medida em Macaé, RJ." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C3AED'/%3E%3Cstop offset='100%25' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230A101D'/%3E%3Cpath d='M16 14h32v8H24v6h18v8H24v6h24v8H16V14z' fill='url(%23g)'/%3E%3Ccircle cx='48' cy='18' r='3.5' fill='%2322D3EE'/%3E%3Ccircle cx='42' cy='32' r='3' fill='%2310B981'/%3E%3Ccircle cx='48' cy='46' r='3.5' fill='%2322D3EE'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Montserrat', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#0A101D',
+              deep: '#2B0F54',
+              card: '#111827',
+              emerald: '#10B981',
+              cyan: '#22D3EE',
+              violet: '#7C3AED',
+              gold: '#EAB308',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0A101D;
+      --bg-purple: #2B0F54;
+      --accent-violet: #7C3AED;
+      --accent-cyan: #22D3EE;
+      --accent-emerald: #10B981;
+      --accent-gold: #EAB308;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-heading {
+      font-family: 'Montserrat', system-ui, sans-serif;
+    }
+
+    /* Ambient Hero & Section Backgrounds */
+    .hero-mesh {
+      background:
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(124, 58, 237, 0.34), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 85% 20%, rgba(34, 211, 238, 0.20), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 65% 85%, rgba(16, 185, 129, 0.14), transparent 60%),
+        linear-gradient(180deg, #0A101D 0%, #0E1326 55%, #0A101D 100%);
+    }
+
+    .purple-band {
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(43, 15, 84, 0.72), transparent 70%),
+        radial-gradient(ellipse 40% 45% at 15% 75%, rgba(16, 185, 129, 0.12), transparent 65%),
+        #0B1221;
+    }
+
+    .circuit-grid {
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Glowing pill & cards */
+    .pill-emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+    }
+
+    .pill-gold {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.48);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.14);
+      color: #FDE047;
+    }
+
+    .pill-cyan {
+      background: rgba(34, 211, 238, 0.10);
+      border: 1px solid rgba(34, 211, 238, 0.40);
+      color: #67E8F9;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.86), rgba(13, 19, 36, 0.78));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.40);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(124, 58, 237, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .text-gradient-brand {
+      background: linear-gradient(135deg, #A78BFA 0%, #22D3EE 52%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7C3AED 0%, #22D3EE 100%);
+      box-shadow: 0 8px 26px rgba(124, 58, 237, 0.35);
+      transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.30);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Subtle pulse on circuit nodes */
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .node-pulse {
+      transform-origin: center;
+      animation: nodePulse 3.2s ease-in-out infinite;
+    }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0A101D; }
+    ::-webkit-scrollbar-thumb { background: #2B0F54; border-radius: 999px; border: 2px solid #0A101D; }
+    ::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0A101D]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Official E IA Systems Vector Logo -->
+      <a href="#inicio" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-[#0A101D] border border-purple-500/40 flex items-center justify-center shadow-lg shadow-purple-900/30 group-hover:border-cyan-400/60 transition-colors">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="eiaLogoGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7C3AED" />
+                <stop offset="55%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#22D3EE" />
+              </linearGradient>
+            </defs>
+            <path d="M14 14h32v8H22v6h18v8H22v6h24v8H14V14z" fill="url(#eiaLogoGrad)" />
+            <path d="M46 18h8M40 32h11M46 46h8" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="54" cy="18" r="3" fill="#22D3EE" />
+            <circle cx="51" cy="32" r="3" fill="#10B981" />
+            <circle cx="54" cy="46" r="3" fill="#7C3AED" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-heading font-extrabold text-base sm:text-lg tracking-tight text-white">E IA <span class="text-gradient-brand">Systems</span></span>
+          <span class="block text-[10px] font-medium uppercase tracking-[0.18em] text-slate-400">Soluções Inteligentes</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#smartfood" class="hover:text-emerald-400 transition-colors">SmartFood</a>
+        <a href="#sistemas" class="hover:text-cyan-400 transition-colors">Sistemas</a>
+        <a href="#arquitetura" class="hover:text-cyan-400 transition-colors">Arquitetura</a>
+        <a href="#recomendador" class="hover:text-cyan-400 transition-colors">Qual escolher?</a>
+        <a href="#sobre" class="hover:text-cyan-400 transition-colors">Sobre</a>
+        <a href="#contato" class="hover:text-cyan-400 transition-colors">Contato</a>
+      </nav>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="https://wa.me/5522998311025?text=Ol%C3%A1%2C%20Emerson!%20Vim%20pelo%20site%20da%20E%20IA%20Systems%20e%20quero%20conhecer%20os%20sistemas." target="_blank" rel="noopener noreferrer"
+           class="btn-emerald hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-white whitespace-nowrap">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          WhatsApp
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu"
+                class="md:hidden p-2 rounded-lg border border-white/15 bg-white/5 text-slate-200 hover:text-white hover:bg-white/10">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0A101D]/98 px-4 py-4 space-y-2">
+      <a href="#smartfood" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-emerald-300 hover:bg-white/5">SmartFood (Destaque)</a>
+      <a href="#sistemas" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Todos os Sistemas (13)</a>
+      <a href="#arquitetura" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Arquitetura & Licenças</a>
+      <a href="#recomendador" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Recomendador Rápido</a>
+      <a href="#sobre" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Sobre Emerson Lopes</a>
+      <a href="#contato" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Contato & Localização</a>
+      <a href="https://wa.me/5522998311025?text=Ol%C3%A1%2C%20Emerson!%20Vim%20pelo%20site%20da%20E%20IA%20Systems." target="_blank" rel="noopener noreferrer"
+         class="btn-emerald mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold text-white">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        Falar no WhatsApp (22) 99831-1025
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="relative hero-mesh circuit-grid pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+    <!-- Subtle decorative SVG circuit traces -->
+    <svg class="pointer-events-none absolute top-0 right-0 w-[560px] h-[420px] opacity-25 hidden lg:block" viewBox="0 0 560 420" fill="none" aria-hidden="true">
+      <path d="M560 40H390L340 90H210" stroke="#22D3EE" stroke-width="1.5" />
+      <path d="M560 110H430L370 170H260" stroke="#7C3AED" stroke-width="1.5" />
+      <path d="M560 220H410L345 285H180" stroke="#10B981" stroke-width="1.5" />
+      <circle cx="210" cy="90" r="4" fill="#22D3EE" class="node-pulse" />
+      <circle cx="260" cy="170" r="4" fill="#7C3AED" class="node-pulse" style="animation-delay:0.8s" />
+      <circle cx="180" cy="285" r="4" fill="#10B981" class="node-pulse" style="animation-delay:1.5s" />
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="pill-emerald inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              7 Sistemas Online com Teste Grátis
+            </span>
+            <span class="pill-gold inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              Zero Comissão por Pedido
+            </span>
+          </div>
+
+          <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-white">
+            Software comercial <span class="text-gradient-brand">inteligente, rápido</span> e feito para vender.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Conheça todo o ecossistema desenvolvido pela <strong class="text-white">E IA Systems</strong> em Macaé, RJ: aplicativos <span class="text-cyan-300 font-medium">offline-first</span>, plataforma de delivery <strong class="text-emerald-300">SmartFood</strong> com impressão térmica 80 mm, gestão para oficinas, barbearias, depósitos, lojas, finanças e ferramentas fiscais.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#sistemas" class="btn-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-white">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              Explorar os 13 Sistemas
+            </a>
+            <a href="#smartfood" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-emerald-300 border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 transition-colors">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+              Ver SmartFood
+            </a>
+          </div>
+
+          <!-- KPI Strip (grounded counts) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-heading font-extrabold text-2xl text-cyan-300">7</div>
+              <div class="text-xs text-slate-400 mt-0.5">Online no GitHub Pages</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-heading font-extrabold text-2xl text-emerald-400">13</div>
+              <div class="text-xs text-slate-400 mt-0.5">Apps & Módulos Criados</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-heading font-extrabold text-2xl text-purple-300">20</div>
+              <div class="text-xs text-slate-400 mt-0.5">Anos em Tecnologia</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-heading font-extrabold text-2xl text-amber-300">125+</div>
+              <div class="text-xs text-slate-400 mt-0.5">Deploys do SmartFood</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Ecosystem Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border border-purple-500/30 shadow-2xl shadow-purple-950/60 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-purple-600/25 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+
+            <div class="relative flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 text-xs font-medium text-slate-400">emersonsystems.github.io</span>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Ao vivo</span>
+            </div>
+
+            <div class="relative space-y-2.5">
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0A101D]/80 border border-emerald-500/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="utensils" class="w-4 h-4"></i></div>
+                  <div>
+                    <div class="text-sm font-bold text-white">SmartFood</div>
+                    <div class="text-[11px] text-slate-400">Cardápio Digital & Térmica 80 mm</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">DESTAQUE</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <a href="https://emersonsystems.github.io/SMARTCELL/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0A101D]/70 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                  <i data-lucide="smartphone" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+                  <span class="text-xs font-semibold text-slate-200 truncate">SmartCell</span>
+                </a>
+                <a href="https://emersonsystems.github.io/SMARTMOTOR/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0A101D]/70 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                  <i data-lucide="wrench" class="w-4 h-4 text-violet-400 shrink-0"></i>
+                  <span class="text-xs font-semibold text-slate-200 truncate">SmartMotor</span>
+                </a>
+                <a href="https://emersonsystems.github.io/SMARTENTREGAS/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0A101D]/70 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                  <i data-lucide="truck" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span class="text-xs font-semibold text-slate-200 truncate">SmartEntregas</span>
+                </a>
+                <a href="https://emersonsystems.github.io/CESTASMART/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0A101D]/70 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                  <i data-lucide="shopping-basket" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                  <span class="text-xs font-semibold text-slate-200 truncate">CestaSmart</span>
+                </a>
+                <a href="https://emersonsystems.github.io/BARBERSMART/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0A101D]/70 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                  <i data-lucide="scissors" class="w-4 h-4 text-cyan-300 shrink-0"></i>
+                  <span class="text-xs font-semibold text-slate-200 truncate">BarberSmart</span>
+                </a>
+                <a href="https://emersonsystems.github.io/CREDISMART/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#0A101D]/70 border border-white/10 hover:border-cyan-400/40 transition-colors">
+                  <i data-lucide="credit-card" class="w-4 h-4 text-purple-300 shrink-0"></i>
+                  <span class="text-xs font-semibold text-slate-200 truncate">CrediSmart</span>
+                </a>
+              </div>
+
+              <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                  Licenciamento HMAC-SHA256
+                </span>
+                <span class="font-semibold text-cyan-300">Teste 5–7 dias</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMARTFOOD FLAGSHIP SPOTLIGHT -->
+  <section id="smartfood" class="purple-band py-16 sm:py-24 border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <span class="pill-emerald inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold">
+            <i data-lucide="star" class="w-3.5 h-3.5"></i>
+            Plataforma Principal • Multi-lojista
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+            SmartFood: <span class="text-emerald-400">Cardápio Digital</span>, PDV e Delivery sem comissão
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Feito para lanchonetes, bares, restaurantes e lojas de açaí. Roda em nuvem com Firebase Firestore e fallback local, imprime automaticamente em bobina térmica <strong class="text-white">80 mm</strong>, toca alarme sonoro ao chegar pedido e dispara avisos no WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="https://emersonsystems.github.io/SMARTFOOD/" target="_blank" rel="noopener noreferrer"
+             class="btn-emerald inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-white">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            Abrir SmartFood Online
+          </a>
+          <a href="https://wa.me/5522998311025?text=Quero%20testar%20o%20SmartFood%20gr%C3%A1tis%20por%207%20dias!" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-amber-300 border border-amber-400/45 bg-amber-400/10 hover:bg-amber-400/20 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Pedir Teste de 7 Dias
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature pill badges -->
+      <div class="flex flex-wrap gap-2.5 mb-8">
+        <span class="pill-emerald text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Impressão Térmica 80 mm</span>
+        <span class="pill-emerald text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5"><i data-lucide="bell-ring" class="w-3.5 h-3.5"></i> Alarme Sonoro Duplo</span>
+        <span class="pill-cyan text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5"><i data-lucide="link-2" class="w-3.5 h-3.5"></i> Slugs Customizados (?loja=)</span>
+        <span class="pill-cyan text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Taxa por Bairro</span>
+        <span class="pill-gold text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5"><i data-lucide="badge-percent" class="w-3.5 h-3.5"></i> 0% Comissão por Pedido</span>
+        <span class="pill-emerald text-xs font-semibold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5"><i data-lucide="store" class="w-3.5 h-3.5"></i> Em produção: Doces & Lya</span>
+      </div>
+
+      <!-- Interactive 7-Tab Painel do Lojista Preview -->
+      <div class="glass-card rounded-2xl border border-emerald-500/25 overflow-hidden">
+        <div class="bg-[#0A101D]/90 border-b border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400"></i>
+            Explore as <span class="text-emerald-400">7 abas do Painel do Lojista</span>
+          </div>
+          <span class="text-[11px] text-slate-400">Clique nas abas abaixo</span>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div id="sfTabs" class="flex overflow-x-auto gap-1.5 p-3 bg-[#0D1426]/80 border-b border-white/10" role="tablist">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Tab Content -->
+        <div id="sfTabContent" class="p-5 sm:p-8 min-h-[220px]">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL SYSTEMS PORTFOLIO (16 APPS) -->
+  <section id="sistemas" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div class="space-y-2.5">
+        <span class="pill-cyan inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          Histórico Completo de Aplicativos
+        </span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+          Todos os sistemas <span class="text-gradient-brand">E IA Systems</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+          Filtre por segmento ou busque pelo nome e funcionalidade. Clique em <strong class="text-slate-200">Ver Detalhes</strong> em qualquer aplicativo para abrir a ficha técnica completa.
+        </p>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full md:w-72 shrink-0">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="appSearch" type="text" placeholder="Buscar app, módulo ou nicho..."
+               class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#111827] border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 transition-colors" />
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div id="filterBar" class="flex flex-wrap items-center gap-2 mb-8">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Dynamic Counter -->
+    <div class="flex items-center justify-between text-xs text-slate-400 mb-5">
+      <span id="resultsCount">Exibindo 13 sistemas</span>
+      <button id="clearFiltersBtn" type="button" class="hidden text-cyan-400 hover:underline font-medium">Limpar filtros</button>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="appsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE & INTERACTIVE LICENSE FLOW -->
+  <section id="arquitetura" class="purple-band py-16 sm:py-24 border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="pill-cyan inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          Engenharia & Padrão Unificado
+        </span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+          Projetados para <span class="text-gradient-brand">nunca parar</span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Quase todos os aplicativos nascem em arquivo HTML único, leves e preparados para operar no celular ou computador — mesmo sem internet.
+        </p>
+      </div>
+
+      <!-- 4 Pillars -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-3.5"><i data-lucide="wifi-off" class="w-5 h-5"></i></div>
+          <h3 class="font-heading font-bold text-white text-base mb-1.5">Offline-First Real</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Armazenamento local seguro (<code class="text-cyan-300">localStorage</code>) com exportação e restauração rápida em <code class="text-cyan-300">.json</code> ou <code class="text-cyan-300">.txt</code> direto pelo WhatsApp.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-3.5"><i data-lucide="key-round" class="w-5 h-5"></i></div>
+          <h3 class="font-heading font-bold text-white text-base mb-1.5">HMAC-SHA256 Mestre</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Validação criptográfica offline vinculada ao código do dispositivo. Um único Gerador Mestre emite chaves temporárias ou vitalícias.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3.5"><i data-lucide="printer" class="w-5 h-5"></i></div>
+          <h3 class="font-heading font-bold text-white text-base mb-1.5">Térmica 80 mm & Zap</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Cupons térmicos diretos para vendas, pedidos e Nota Assinada, além de botões nativos para enviar orçamentos e cobranças no WhatsApp.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center mb-3.5"><i data-lucide="database" class="w-5 h-5"></i></div>
+          <h3 class="font-heading font-bold text-white text-base mb-1.5">Nuvem & Firebird</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Quando o cliente precisa de nuvem ou rede local, integramos com Firebase Firestore (SmartFood) ou banco local Firebird (Mercadinho D'Casa).</p>
+        </div>
+      </div>
+
+      <!-- Interactive License Activation Flow -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-purple-500/30">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-heading font-bold text-xl text-white">Como funciona o Licenciamento Unificado</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Clique em cada etapa para entender o fluxo de ativação sem precisar de servidor.</p>
+          </div>
+          <span class="pill-gold text-[11px] font-bold px-3 py-1 rounded-full self-start sm:self-auto">Sem burocracia</span>
+        </div>
+
+        <div id="licenseSteps" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="licenseStepDetail" class="rounded-xl bg-[#0A101D]/90 border border-white/10 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Supported prefixes bar -->
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-400 font-medium mr-1">Prefixos de licença suportados:</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-cyan-300">ALLS</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-emerald-300">SENT</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-purple-300">SCEL</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-amber-300">CEST</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-cyan-300">BARB</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-emerald-300">CRED</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-purple-300">FINA</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-amber-300">SCMP</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 font-mono text-cyan-300">SPDV</span>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE RECOMMENDER -->
+  <section id="recomendador" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="glass-card rounded-3xl p-6 sm:p-10 border border-cyan-500/25 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none"></div>
+      <div class="relative grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <span class="pill-emerald inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            Guia Interativo
+          </span>
+          <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">
+            Qual sistema combina com o seu negócio?
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Selecione o seu ramo de atuação ao lado e veja a recomendação direta da E IA Systems com acesso imediato ao teste grátis ou WhatsApp.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div id="segmentButtons" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+          <div id="recommenderResult" class="rounded-2xl bg-[#0A101D]/90 border border-emerald-500/30 p-5 sm:p-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & CREDIBILITY -->
+  <section id="sobre" class="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="pill-cyan inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold">
+          <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+          Quem constrói os sistemas
+        </span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+          Emerson Lopes & a jornada <span class="text-gradient-brand">E IA Systems</span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Com <strong class="text-white">20 anos de experiência em tecnologia</strong> e atuação consolidada à frente da <strong class="text-white">Echo Sistemas</strong> (desde 2010), Emerson Lopes fundou a <strong class="text-cyan-300">E IA Systems</strong> em Macaé, RJ, para entregar ferramentas práticas, estáveis e acessíveis para pequenos e médios empreendedores.
+        </p>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Cada solução nasce da prática real do balcão e da rua — como o <strong class="text-emerald-300">Mercadinho D'Casa</strong> (Virgem Santa) e lojas ativas no <strong class="text-emerald-300">SmartFood</strong> como <strong class="text-white">Doces & Lya</strong> — eliminando mensalidades abusivas, comissões por pedido e travamentos por falta de internet.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+        <div class="glass-card rounded-2xl p-5">
+          <i data-lucide="briefcase" class="w-5 h-5 text-purple-300 mb-2"></i>
+          <div class="font-heading font-extrabold text-xl text-white">2010–2026</div>
+          <div class="text-xs text-slate-400 mt-1">Echo Sistemas ativa em suporte e automação</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <i data-lucide="map-pin" class="w-5 h-5 text-emerald-400 mb-2"></i>
+          <div class="font-heading font-extrabold text-xl text-white">Macaé, RJ</div>
+          <div class="text-xs text-slate-400 mt-1">Atendimento presencial local e remoto Brasil</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 col-span-2">
+          <i data-lucide="clock" class="w-5 h-5 text-cyan-400 mb-2"></i>
+          <div class="font-heading font-bold text-base text-white">Suporte Direto com o Desenvolvedor</div>
+          <div class="text-xs text-slate-400 mt-1">Segunda a Domingo, das 08:00 às 22:00 — atendimento direto pelo WhatsApp <span class="text-emerald-300 font-semibold">(22) 99831-1025</span>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contato" class="purple-band py-16 sm:py-24 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <!-- Info Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2.5">
+            <span class="pill-emerald inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold">
+              <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+              Fale Conosco
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+              Pronto para modernizar seu negócio?
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Chame no WhatsApp para pedir seu teste grátis, tirar dúvidas sobre licenças ou solicitar um sistema sob medida.
+            </p>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+              <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-semibold text-white">WhatsApp Comercial & Suporte</div>
+                <a href="https://wa.me/5522998311025" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">(22) 99831-1025</a>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+              <i data-lucide="instagram" class="w-5 h-5 text-purple-300 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-semibold text-white">Instagram Oficial</div>
+                <a href="https://www.instagram.com/eiasystems" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">@eiasystems</a>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+              <i data-lucide="mail" class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i>
+              <div class="min-w-0 flex-1">
+                <div class="font-semibold text-white">E-mails</div>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5">
+                  <button type="button" data-copy="emerson.echo.sistemas@gmail.com" class="copy-btn text-slate-300 hover:text-cyan-300 text-left break-all transition-colors">emerson.echo.sistemas@gmail.com</button>
+                  <button type="button" data-copy="emerson@echosistemas.com.br" class="copy-btn text-slate-300 hover:text-cyan-300 text-left break-all transition-colors">emerson@echosistemas.com.br</button>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-1">Clique no e-mail para copiar</div>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+              <i data-lucide="map-pin" class="w-5 h-5 text-amber-300 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-semibold text-white">Endereço (Perfil Google Business)</div>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">R. Domingos de Almeida Soares, 54, Segunda Travessa - Virgem Santa, Macaé - RJ, 27948-080</p>
+                <p class="text-xs text-slate-400 mt-1">Serviço de informática • Seg–Dom: 08:00–22:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick WhatsApp Message Builder -->
+        <div class="lg:col-span-7">
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border border-emerald-500/25">
+            <h3 class="font-heading font-bold text-xl text-white mb-1">Envie uma mensagem rápida</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mb-6">Preencha abaixo e abriremos o WhatsApp com sua mensagem pronta para envio.</p>
+
+            <form id="contactForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cName" class="block text-xs font-semibold text-slate-300 mb-1.5">Seu nome</label>
+                  <input id="cName" type="text" required placeholder="Ex.: João Silva"
+                         class="w-full px-4 py-2.5 rounded-xl bg-[#0A101D] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+                </div>
+                <div>
+                  <label for="cSystem" class="block text-xs font-semibold text-slate-300 mb-1.5">Sistema de interesse</label>
+                  <select id="cSystem"
+                          class="w-full px-4 py-2.5 rounded-xl bg-[#0A101D] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-400">
+                    <!-- Populated by JS -->
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cMsg" class="block text-xs font-semibold text-slate-300 mb-1.5">Como podemos ajudar?</label>
+                <textarea id="cMsg" rows="4" placeholder="Ex.: Gostaria de testar o SmartFood na minha lanchonete e entender os planos..."
+                          class="w-full px-4 py-2.5 rounded-xl bg-[#0A101D] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="text-[11px] text-slate-400">Retorno rápido • Segunda a Domingo (08:00–22:00)</span>
+                <button type="submit" class="btn-emerald inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-white">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  Abrir no WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#070B14] border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="eiaLogoFoot" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7C3AED" />
+              <stop offset="100%" stop-color="#22D3EE" />
+            </linearGradient>
+          </defs>
+          <path d="M14 14h32v8H22v6h18v8H22v6h24v8H14V14z" fill="url(#eiaLogoFoot)" />
+          <circle cx="52" cy="18" r="3" fill="#22D3EE" />
+          <circle cx="50" cy="32" r="3" fill="#10B981" />
+          <circle cx="52" cy="46" r="3" fill="#7C3AED" />
+        </svg>
+        <div class="text-xs">
+          <span class="font-heading font-bold text-white">E IA Systems</span>
+          <span class="text-slate-500"> • Soluções Inteligentes • Macaé, RJ</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
+        <a href="https://emersonsystems.github.io/SMARTFOOD/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">SmartFood</a>
+        <a href="https://www.instagram.com/eiasystems" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">@eiasystems</a>
+        <a href="https://wa.me/5522998311025" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">(22) 99831-1025</a>
+      </div>
+
+      <div class="text-[11px] text-slate-500 text-center sm:text-right">
+        © 2026 E IA Systems — Por Emerson Lopes.
+      </div>
+    </div>
+  </footer>
+
+  <!-- APP DETAIL MODAL -->
+  <div id="appModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#0F172A] border border-cyan-500/35 shadow-2xl">
+      <div id="modalBody" class="p-6 sm:p-8">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="pointer-events-none opacity-0 translate-y-4 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toastMsg">Copiado!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED DATA INVENTORY (verified against E IA Systems project history)
+    // =========================================================================
+    const APPS = [
+      {
+        id: 'smartfood',
+        name: 'SmartFood',
+        category: 'Delivery',
+        status: 'Online',
+        highlight: true,
+        icon: 'utensils',
+        accent: 'emerald',
+        shortDesc: 'Plataforma multi-lojista de cardápio digital e delivery com Firebase Firestore, impressão térmica 80 mm automática e zero comissão por pedido.',
+        url: 'https://emersonsystems.github.io/SMARTFOOD/',
+        tags: ['Firebase Firestore', 'Térmica 80 mm', '7 Abas Lojista', 'WhatsApp'],
+        license: 'Teste grátis de 7 dias • Licença HMAC-SHA256 • Assinatura sem comissão',
+        features: [
+          'Painel do Lojista completo em 7 abas: Pedidos, Produtos, Cardápio, Caixa/PDV, Estoque, Relatórios e Configurações.',
+          'Slugs amigáveis por loja (?loja=nome-da-loja) com atualização automática na barra de endereços.',
+          'Alarme sonoro duplo contínuo para novos pedidos com fallback WAV offline.',
+          'Impressão térmica 80 mm nos modos Manual, ao chegar ou ao aceitar, com proteção contra duplicidade.',
+          'Regras inteligentes por segmento (Açaí com limites de adicionais, Lanchonete vs. Bar/Restaurante).',
+          'Calculadora de taxa por bairro, horário automático de abertura/fechamento e backup diário em .json.',
+          'Hospeda operações reais como Doces & Lya e acumula 125+ publicações registradas.'
+        ]
+      },
+      {
+        id: 'smartcell',
+        name: 'SmartCell',
+        category: 'Comércio & PDV',
+        status: 'Online',
+        highlight: false,
+        icon: 'smartphone',
+        accent: 'cyan',
+        shortDesc: 'Gestão offline-first completa para lojas e assistências técnicas de celulares, com emissão de Ordem de Serviço (OS) e relatórios em PDF.',
+        url: 'https://emersonsystems.github.io/SMARTCELL/',
+        tags: ['OS em PDF', 'Estoque', 'Caixa', 'HMAC SCEL'],
+        license: 'Compatível com Gerador Mestre (SCEL / ALLS) • Vinculado ao dispositivo',
+        features: [
+          'Controle de estoque de aparelhos, acessórios e peças.',
+          'Gestão de caixa diário com fechamento e histórico.',
+          'Emissão de Ordem de Serviço (OS) e relatórios de vendas/módulos em PDF com logo oficial.',
+          'Funcionamento offline-first em arquivo HTML único.',
+          'Ativação via HMAC-SHA256 com suporte a licenças temporárias ou vitalícia (00000000).'
+        ]
+      },
+      {
+        id: 'smartmotor',
+        name: 'SmartMotor',
+        category: 'Serviços',
+        status: 'Online',
+        highlight: false,
+        icon: 'wrench',
+        accent: 'violet',
+        shortDesc: 'Sistema offline-first para oficinas de motos com suporte a rede local, controle de OS, mecânicos, alerta de troca de óleo e orçamento no WhatsApp.',
+        url: 'https://emersonsystems.github.io/SMARTMOTOR/',
+        tags: ['Oficina de Motos', 'Rede Local', 'Troca de Óleo', 'Orçamento Zap'],
+        license: 'Teste grátis de 7 dias • Compatível com Gerador Mestre',
+        features: [
+          'Criação e edição completa de Ordens de Serviço (peças e serviços) com senha mestre para exclusão.',
+          'Cadastro de clientes, motos e mecânicos com valores de serviço individuais.',
+          'Cálculo automático e alertas de próxima troca de óleo.',
+          'Envio de orçamentos itemizados no WhatsApp com status "Autoriza o Serviço?".',
+          'Fluxo de caixa, backup local em JSON e suporte a servidor Python em rede local (Windows).'
+        ]
+      },
+      {
+        id: 'smartentregas',
+        name: 'SmartEntregas',
+        category: 'Delivery',
+        status: 'Online',
+        highlight: false,
+        icon: 'truck',
+        accent: 'emerald',
+        shortDesc: 'Gestão completa offline-first para depósitos de gás e água, com controle de cascos vazios, fila de entregas, caixa e acerto de entregadores.',
+        url: 'https://emersonsystems.github.io/SMARTENTREGAS/',
+        tags: ['Gás e Água', 'Cascos Vazios', 'Entregadores', 'HMAC SENT'],
+        license: 'Teste grátis de 7 dias • Prefixos SENT / ECHO / ALLS',
+        features: [
+          'Fila de entregas visual (Pendente → Em Rota → Entregue / Cancelada) com troco automático.',
+          'Mensagens de WhatsApp distintas para confirmação, saída e entrega concluída.',
+          'Estoque separado de cheios e cascos/galões vazios com edição completa.',
+          'Caixa com abertura, despesas, Fiado, gráfico de pagamentos, exportação CSV e resumo no WhatsApp.',
+          'Gestão de entregadores, tabela de taxas por bairro e acerto em 1 clique.',
+          'Backup e restauração local em .json e .txt.'
+        ]
+      },
+      {
+        id: 'cestasmart',
+        name: 'CestaSmart',
+        category: 'Comércio & PDV',
+        status: 'Online',
+        highlight: false,
+        icon: 'shopping-basket',
+        accent: 'gold',
+        shortDesc: 'Aplicativo offline-first (PWA) para venda de cestas básicas com cálculo automático de custo e lucro, pedidos multi-item e cobrança de Fiado.',
+        url: 'https://emersonsystems.github.io/CESTASMART/',
+        tags: ['Cestas Básicas', 'Chart.js', 'Fiado & Zap', 'PWA'],
+        license: 'Teste grátis de 7 dias • Chaves CSK / CEST vinculadas ao dispositivo',
+        features: [
+          'Dashboard de KPIs com gráficos interativos em Chart.js.',
+          'Catálogo de cestas com cálculo automático de custo por item, lucro e alertas de estoque.',
+          'Pedidos multi-item com acompanhamento de entregas.',
+          'Controle de Fiado e cobranças avulsas ou vinculadas com envio direto via WhatsApp.',
+          'Backup em .json/.txt com compartilhamento rápido no celular e modo escuro/claro.'
+        ]
+      },
+      {
+        id: 'barbersmart',
+        name: 'BarberSmart',
+        category: 'Serviços',
+        status: 'Online',
+        highlight: false,
+        icon: 'scissors',
+        accent: 'cyan',
+        shortDesc: 'Gestão offline-first para barbearias com agendamentos, caixa, controle de clientes, promoções no WhatsApp e cálculo de comissões.',
+        url: 'https://emersonsystems.github.io/BARBERSMART/',
+        tags: ['Agendamentos', 'Comissões', 'Caixa CSV', 'HMAC BARB'],
+        license: 'Compatível com Gerador Mestre (BARB / ALLS) e legado BS-30D/BS-LIFE',
+        features: [
+          'Dashboard financeiro e caixa com exportação em .csv.',
+          'Controle de agendamentos e histórico de clientes.',
+          'Cadastro de serviços e barbeiros com cálculo automático de comissões.',
+          'Envio de promoções e lembretes direto pelo WhatsApp.',
+          'Backup e restauração em .txt e .json com anexo rápido pelo celular.'
+        ]
+      },
+      {
+        id: 'credismart',
+        name: 'CrediSmart',
+        category: 'Finanças',
+        status: 'Online',
+        highlight: false,
+        icon: 'credit-card',
+        accent: 'violet',
+        shortDesc: 'Gestão offline-first v2.0 para carteiras de crédito e empréstimos, com CPF/score de confiança, simulador de parcelas e cobranças amigáveis.',
+        url: 'https://emersonsystems.github.io/CREDISMART/',
+        tags: ['Score Cliente', 'Simulador', 'Contratos Zap', '5 Dias Teste'],
+        license: 'Teste grátis de 5 dias • Prefixo CRED / dispositivo CS-XXXX-XXXX',
+        features: [
+          'Dashboard com KPIs financeiros e acompanhamento do fundo de caixa.',
+          'Cadastro de clientes com CPF e score de confiança.',
+          'Cálculo de parcelas iguais com juros e simulador integrado.',
+          'Geração de contratos e cobranças amigáveis direto pelo WhatsApp.',
+          'Modo escuro e backup completo em JSON/CSV.'
+        ]
+      },
+      {
+        id: 'smartpdv',
+        name: 'SmartPdv',
+        category: 'Comércio & PDV',
+        status: 'Offline',
+        highlight: false,
+        icon: 'scan-barcode',
+        accent: 'cyan',
+        shortDesc: 'Frente de caixa (PDV) offline-first em 3 colunas com leitor de código de barras, atalhos F2–F11, cupom térmico 80 mm e controle de Nota Assinada.',
+        url: null,
+        tags: ['Código de Barras', 'Atalhos F2–F11', 'Nota Assinada', 'Térmica 80 mm'],
+        license: 'Licença por terminal EIA-XXXX-XXXX / SPDV • EIASYS.*',
+        features: [
+          'Layout responsivo em 3 colunas com suporte a desktop e telas touch.',
+          'Leitor de código de barras com multiplicador (* / x) e edição rápida de quantidade (F2).',
+          'Pagamento por Nota Assinada (fiado) exigindo cliente cadastrado e linha de assinatura no cupom 80 mm.',
+          'Relatórios por período: Mais Vendidos (lucro bruto), Nota Assinada e Estoque com alertas de baixa.',
+          'Backup local em JSON para sincronizar dados entre dispositivos.'
+        ]
+      },
+      {
+        id: 'finansmart',
+        name: 'FinanSmart',
+        category: 'Finanças',
+        status: 'Offline',
+        highlight: false,
+        icon: 'wallet',
+        accent: 'emerald',
+        shortDesc: 'Controle offline-first focado em Receitas & Dívidas, com 6 KPIs, alertas de vencimento, gráficos SVG e ordenação Avalanche/Snowball.',
+        url: null,
+        tags: ['Receitas & Dívidas', 'Avalanche/Snowball', 'Gráficos SVG', 'PDF/CSV'],
+        license: 'Teste grátis de 7 dias • Chaves FSK / FINA vinculadas ao dispositivo',
+        features: [
+          'Dashboard com 6 cards de KPI e alertas de dívidas vencidas ou a vencer em 5 dias.',
+          'Gráfico SVG de barras (6 meses) e gráfico rosca das maiores dívidas.',
+          'Duplicação mensal automática (12m, ano, personalizado até 36 meses) e amortização.',
+          'Ordenação por Avalanche, Snowball, Prioridade ou Vencimento.',
+          'Relatórios no WhatsApp por período e por categoria, exportação PDF/CSV e backup .txt/.json.'
+        ]
+      },
+      {
+        id: 'smartcompras',
+        name: 'Smart Compras',
+        category: 'Fiscal & Pessoal',
+        status: 'Offline',
+        highlight: false,
+        icon: 'shopping-cart',
+        accent: 'gold',
+        shortDesc: 'Lista de compras inteligente 100% offline com 500 itens pré-carregados em 8 categorias, controle de orçamento em tempo real e busca de fotos.',
+        url: null,
+        tags: ['500 Itens', 'Orçamento Live', 'Fotos Produto', 'WhatsApp'],
+        license: 'Teste grátis de 7 dias • Prefixo SCMP (compatível com Gerador Mestre)',
+        features: [
+          'Catálogo padrão pré-carregado com 500 itens em 8 categorias de supermercado.',
+          'Botão rápido de adição ao carrinho com modal para quantidade e preço unitário.',
+          'Acompanhamento do orçamento em tempo real durante as compras.',
+          'Miniaturas de fotos por câmera/galeria, URL ou busca inteligente.',
+          'Compartilhamento da lista formatada no WhatsApp e backup .json (substituir ou mesclar).'
+        ]
+      },
+      {
+        id: 'smartseven',
+        name: 'SmartSeven',
+        category: 'Fiscal & Pessoal',
+        status: 'Offline',
+        highlight: false,
+        icon: 'activity',
+        accent: 'emerald',
+        shortDesc: 'Rastreador offline-first de ciclos de dieta proteica de 7 dias com metas de hidratação, eletrólitos, contador de proteínas e gráfico de peso.',
+        url: null,
+        tags: ['Ciclo 7 Dias', 'Hidratação', 'Gráfico Peso', 'Histórico'],
+        license: 'Teste grátis de 7 dias • Dispositivo SS-XXXX-XXXX / ECHOKEY',
+        features: [
+          'Metas ajustáveis de hidratação e confirmação diária de sal/eletrólitos.',
+          'Checklist editável de refeições para os 7 dias do ciclo.',
+          'Contador de ovos e acompanhamento de carnes em gramas com conversão automática para kg.',
+          'Gráfico SVG de evolução diária de peso, lista de compras e arquivamento em Histórico.',
+          'Delegação otimizada de cliques para uso rápido e fluido em celulares.'
+        ]
+      },
+      {
+        id: 'calcrefncm',
+        name: 'CalcRef NCM',
+        category: 'Fiscal & Pessoal',
+        status: 'Offline',
+        highlight: false,
+        icon: 'calculator',
+        accent: 'cyan',
+        shortDesc: 'Calculadora interativa da Reforma Tributária (EC 132/2023, LC 214/2025 e MP 1.399/2026) com projeção 2026–2033 e formação de preço.',
+        url: null,
+        tags: ['CBS + IBS', 'Projeção 2026–2033', 'Imposto Seletivo', 'NCM'],
+        license: 'Ferramenta fiscal / consultoria Echo Sistemas & E IA Systems',
+        features: [
+          'Alíquotas de referência 2027 (10,4% CBS + 0,1% IBS), Imposto Seletivo (IS) e créditos de compra.',
+          'Aba dedicada de projeção completa da transição tributária 2026–2033.',
+          'Consulta por produto ou código NCM com cálculo de preço por margem líquida ou markup.',
+          'Catálogo salvo de itens com exportação CSV e backup JSON.'
+        ]
+      },
+      {
+        id: 'mercadinhodcasa',
+        name: "Mercadinho D'Casa — Delivery",
+        category: 'Sob Medida & Infra',
+        status: 'Produção',
+        highlight: false,
+        icon: 'store',
+        accent: 'emerald',
+        shortDesc: 'Caso real em Virgem Santa, Macaé/RJ: cardápio digital e delivery com taxa por bairro, Pix, Gestor de Pedidos e integração com PDV Firebird.',
+        url: null,
+        tags: ['Caso Real', 'Macaé/RJ', 'Pix + 80 mm', 'Firebird POS'],
+        license: 'Solução sob medida em produção para varejo e depósito de bebidas',
+        features: [
+          'Calculadora de taxa de entrega por bairro de Macaé (Virgem Santa, Aroeira, Centro, Barra, Cavaleiros).',
+          'Painel do Lojista em tempo real com alertas sonoros e progressão completa de status.',
+          'Impressão térmica 80 mm e notificações de status via WhatsApp.',
+          'Apoiado por PDV e estoque próprio em banco Firebird (MERCADINHO_DCASA.FDB).'
+        ]
+      }
+    ];
+
+    const SF_TABS = [
+      {
+        id: 'pedidos',
+        label: 'Pedidos',
+        icon: 'bell-ring',
+        title: 'Gestor de Pedidos em Tempo Real',
+        desc: 'Acompanhe pedidos de entrega e retirada assim que chegam no Firestore, com alarme sonoro duplo contínuo, edição de pedido e disparo de mensagem no WhatsApp.',
+        bullets: ['Alarme duplo com fallback WAV offline', 'Fluxo de status claro e rápido', 'Impressão 80 mm ao chegar ou ao aceitar', 'Mensagens WhatsApp com {nome}, {numero}, {tempo}, {total}']
+      },
+      {
+        id: 'produtos',
+        label: 'Produtos',
+        icon: 'package',
+        title: 'Catálogo, Adicionais e Regras por Segmento',
+        desc: 'Cadastro prático com adicionais por quantidade (+ / -), limites inteligentes para a categoria Açaí e campos que se adaptam automaticamente a lanchonetes ou restaurantes.',
+        bullets: ['Lojas novas iniciam com catálogo limpo', 'Contadores de adicionais com quantidade', 'Regras dedicadas para Açaí', 'Ocultação automática de proteínas/guarnições em lanchonetes']
+      },
+      {
+        id: 'cardapio',
+        label: 'Cardápio',
+        icon: 'book-open',
+        title: 'Cardápio Digital com Link Próprio',
+        desc: 'O cliente acessa direto pela URL amigável (?loja=nome-da-loja), alterna entre tema claro e escuro, calcula a taxa do bairro e finaliza com endereço salvo.',
+        bullets: ['Slug automático na barra do navegador', 'Link direto do WhatsApp da loja', 'Calculadora de taxa de entrega por bairro', 'Checkout rápido com endereço persistente']
+      },
+      {
+        id: 'pdv',
+        label: 'Caixa / PDV',
+        icon: 'receipt',
+        title: 'Venda Rápida no Balcão & Controle de Caixa',
+        desc: 'Registre vendas presenciais com adicionais e observações, faça abertura, suprimento, sangria e fechamento cego do caixa com totais ao vivo.',
+        bullets: ['Escolha entre Entrega ou Retirada', 'Abertura, suprimento e sangria', 'Fechamento cego para maior segurança', 'Totais atualizados em tempo real']
+      },
+      {
+        id: 'estoque',
+        label: 'Estoque',
+        icon: 'boxes',
+        title: 'Controle de Ingredientes e Alertas',
+        desc: 'Monitore níveis de ingredientes e produtos em estoque com avisos visuais automáticos antes que falte insumo nos horários de pico.',
+        bullets: ['Acompanhamento de saldo por item', 'Alertas de estoque baixo', 'Mais previsibilidade nas compras da semana', 'Integrado à rotina do lojista']
+      },
+      {
+        id: 'relatorios',
+        label: 'Relatórios',
+        icon: 'bar-chart-3',
+        title: 'Análises por Data, Canal e Pagamento',
+        desc: 'Separe o faturamento por período, compare Entrega vs. Retirada, acompanhe formas de pagamento e controle as diárias dos entregadores.',
+        bullets: ['Filtro por data inicial e final', 'Entrega vs. Retirada', 'Divisão por forma de pagamento', 'Gestão de entregadores e cálculo de diárias']
+      },
+      {
+        id: 'config',
+        label: 'Configurações',
+        icon: 'settings',
+        title: 'Horários, Taxas e Backup Seguro',
+        desc: 'Configure dias e horários para abertura/fechamento automático da loja, edite taxas de entrega, personalize templates de WhatsApp e faça backups em .json.',
+        bullets: ['Abertura e fechamento automáticos', 'Taxas por bairro editáveis', 'Templates de WhatsApp configuráveis', 'Backup diário .json + licença HMAC-SHA256']
+      }
+    ];
+
+    const LICENSE_STEPS = [
+      {
+        step: '1',
+        title: 'Teste Grátis Automático',
+        subtitle: '5 a 7 dias liberados',
+        icon: 'play-circle',
+        detailTitle: '1. O cliente começa a usar na hora',
+        detailText: 'Ao abrir qualquer sistema online ou arquivo HTML pela primeira vez, um período de avaliação automático (5 dias no CrediSmart ou 7 dias nos demais) é liberado localmente sem cadastro em servidor ou cartão de crédito.'
+      },
+      {
+        step: '2',
+        title: 'Código do Dispositivo',
+        subtitle: 'Ex.: SE-XXXX-XXXX',
+        icon: 'smartphone',
+        detailTitle: '2. Identificador único gerado offline',
+        detailText: 'Cada aparelho gera seu próprio código único vinculado ao navegador/dispositivo (ex.: CS-XXXX-XXXX, SS-XXXX-XXXX, EIA-XXXX-XXXX). Na tela de bloqueio, um botão envia o código direto para o WhatsApp.'
+      },
+      {
+        step: '3',
+        title: 'Emissão da Chave',
+        subtitle: 'Assinatura HMAC-SHA256',
+        icon: 'key-round',
+        detailTitle: '3. Emerson gera a chave em segundos',
+        detailText: 'A chave é gerada offline com assinatura criptográfica HMAC-SHA256, definindo o prefixo do sistema (ou ALLS para todos) e a validade (mensal, trimestral, semestral, anual ou vitalícia).'
+      },
+      {
+        step: '4',
+        title: 'Ativação Instantânea',
+        subtitle: 'Sem internet, sem mensalidade oculta',
+        icon: 'check-circle-2',
+        detailTitle: '4. Colou a mensagem, ativou!',
+        detailText: 'O cliente recebe um link clicável no WhatsApp para copiar sem erro. Ao colar até mesmo a mensagem inteira no app, o sistema extrai a chave automaticamente, valida o HMAC e libera o uso.'
+      }
+    ];
+
+    const SEGMENTS = [
+      { id: 'food', label: 'Lanchonete / Restaurante / Açaí', appId: 'smartfood', reason: 'Cardápio digital com link próprio, alarme sonoro, impressão térmica 80 mm e zero comissão por pedido.' },
+      { id: 'cell', label: 'Loja / Assistência de Celular', appId: 'smartcell', reason: 'Controle de estoque, caixa, relatórios de vendas e emissão de Ordem de Serviço (OS) em PDF.' },
+      { id: 'moto', label: 'Oficina de Motos', appId: 'smartmotor', reason: 'Ordens de serviço completas, mecânicos, alerta de troca de óleo, orçamento no WhatsApp e opção de rede local.' },
+      { id: 'gas', label: 'Depósito de Gás e Água', appId: 'smartentregas', reason: 'Fila de entregas com avisos no WhatsApp, controle de cheios/cascos vazios e acerto de taxas dos entregadores.' },
+      { id: 'cesta', label: 'Venda de Cestas Básicas', appId: 'cestasmart', reason: 'Cálculo automático de custo e lucro por cesta, pedidos multi-item e cobrança de Fiado direto no WhatsApp.' },
+      { id: 'barber', label: 'Barbearia', appId: 'barbersmart', reason: 'Agendamentos, caixa, cálculo de comissões por barbeiro e envio de promoções para clientes.' },
+      { id: 'pdv', label: 'Mercadinho / Varejo Rápido', appId: 'smartpdv', reason: 'Frente de caixa com leitor de código de barras, atalhos F2–F11, térmica 80 mm e Nota Assinada (fiado).' },
+      { id: 'fin', label: 'Crédito / Finanças / Pessoal', appId: 'finansmart', reason: 'Dashboard de receitas e dívidas com alertas de vencimento, gráficos SVG e relatórios no WhatsApp.' },
+      { id: 'fiscal', label: 'Tributário / Precificação NCM', appId: 'calcrefncm', reason: 'Projeção da Reforma Tributária 2026–2033 (CBS + IBS + IS) e cálculo de preço por margem ou markup.' }
+    ];
+
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let activeSfTab = 'pedidos';
+    let activeLicenseStep = 0;
+    let activeSegment = 'food';
+
+    const CATEGORIES = ['Todos', 'Online (7)', 'Delivery', 'Comércio & PDV', 'Serviços', 'Finanças', 'Fiscal & Pessoal', 'Sob Medida & Infra'];
+
+    const ACCENT_MAP = {
+      emerald: { iconBg: 'bg-emerald-500/15 text-emerald-400', border: 'hover:border-emerald-500/45', pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' },
+      cyan:    { iconBg: 'bg-cyan-500/15 text-cyan-400',       border: 'hover:border-cyan-400/45',    pill: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/35' },
+      violet:  { iconBg: 'bg-purple-500/20 text-purple-300',   border: 'hover:border-purple-400/45',  pill: 'bg-purple-500/20 text-purple-200 border-purple-400/35' },
+      gold:    { iconBg: 'bg-amber-400/15 text-amber-300',     border: 'hover:border-amber-400/45',   pill: 'bg-amber-400/15 text-amber-200 border-amber-400/35' }
+    };
+
+    const STATUS_BADGE = {
+      'Online':   'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+      'Offline':  'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
+      'Produção': 'bg-amber-400/15 text-amber-300 border-amber-400/35',
+      'Desktop':  'bg-purple-500/20 text-purple-200 border-purple-400/35',
+      'Interno':  'bg-slate-500/20 text-slate-300 border-slate-500/35'
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copiado: ' + text)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado: ' + text);
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // RENDER: SMARTFOOD 7-TAB PREVIEW
+    // =========================================================================
+    function renderSfTabs() {
+      const tabsEl = document.getElementById('sfTabs');
+      const contentEl = document.getElementById('sfTabContent');
+      tabsEl.innerHTML = SF_TABS.map(t => {
+        const active = t.id === activeSfTab;
+        return `<button type="button" data-sftab="${t.id}" role="tab" aria-selected="${active}"
+          class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+            active
+              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/45 shadow-lg shadow-emerald-900/30'
+              : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+          }">
+          <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+          ${t.label}
+        </button>`;
+      }).join('');
+
+      const cur = SF_TABS.find(t => t.id === activeSfTab) || SF_TABS[0];
+      contentEl.innerHTML = `
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="${cur.icon}" class="w-4 h-4"></i>
+              Aba ${cur.label}
+            </div>
+            <h3 class="font-heading font-bold text-xl sm:text-2xl text-white">${cur.title}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">${cur.desc}</p>
+          </div>
+          <div class="md:col-span-5">
+            <ul class="space-y-2.5">
+              ${cur.bullets.map(b => `
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 bg-[#0A101D]/70 border border-white/10 rounded-xl px-3.5 py-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      tabsEl.querySelectorAll('[data-sftab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSfTab = btn.getAttribute('data-sftab');
+          renderSfTabs();
+          lucide.createIcons();
+        });
+      });
+    }
+
+    // =========================================================================
+    // RENDER: FILTER BAR & APPS GRID
+    // =========================================================================
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" data-cat="${cat}"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+            active
+              ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white border-transparent shadow-md shadow-purple-900/40'
+              : 'bg-white/5 text-slate-300 border-white/10 hover:border-cyan-400/40 hover:text-white'
+          }">${cat}</button>`;
+      }).join('');
+
+      bar.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderFilters();
+          renderApps();
+          lucide.createIcons();
+        });
+      });
+    }
+
+    function getFilteredApps() {
+      const q = searchQuery.trim().toLowerCase();
+      return APPS.filter(app => {
+        const matchCat =
+          activeCategory === 'Todos' ||
+          (activeCategory === 'Online (7)' && app.status === 'Online') ||
+          app.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const hay = [app.name, app.category, app.status, app.shortDesc, app.tags.join(' '), app.features.join(' ')].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderApps() {
+      const list = getFilteredApps();
+      const grid = document.getElementById('appsGrid');
+      const countEl = document.getElementById('resultsCount');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+
+      countEl.textContent = list.length === 1 ? 'Exibindo 1 sistema' : `Exibindo ${list.length} de ${APPS.length} sistemas`;
+      clearBtn.classList.toggle('hidden', activeCategory === 'Todos' && !searchQuery.trim());
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 lg:col-span-3 glass-card rounded-2xl p-10 text-center space-y-3">
+            <i data-lucide="search-x" class="w-8 h-8 text-slate-500 mx-auto"></i>
+            <div class="font-heading font-bold text-white">Nenhum sistema encontrado</div>
+            <p class="text-xs text-slate-400">Tente limpar a busca ou escolher outra categoria acima.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(app => {
+        const acc = ACCENT_MAP[app.accent] || ACCENT_MAP.cyan;
+        const stBadge = STATUS_BADGE[app.status] || STATUS_BADGE['Offline'];
+        const waMsg = encodeURIComponent(`Olá, Emerson! Tenho interesse no sistema *${app.name}* da E IA Systems.`);
+        return `
+          <article class="glass-card rounded-2xl p-5 flex flex-col h-full ${acc.border} ${app.highlight ? 'ring-1 ring-emerald-500/40' : ''}">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${acc.iconBg}">
+                <i data-lucide="${app.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="flex flex-wrap justify-end gap-1.5">
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${stBadge}">${app.status}</span>
+                ${app.highlight ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">DESTAQUE</span>' : ''}
+              </div>
+            </div>
+
+            <div class="text-[11px] font-medium text-slate-400 mb-0.5">${app.category}</div>
+            <h3 class="font-heading font-extrabold text-lg text-white mb-2">${app.name}</h3>
+            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed mb-4 flex-1">${app.shortDesc}</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${app.tags.map(t => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300">${t}</span>`).join('')}
+            </div>
+
+            <div class="flex items-center gap-2 pt-3 border-t border-white/10">
+              <button type="button" data-open="${app.id}"
+                      class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white transition-colors">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                Detalhes
+              </button>
+              ${app.url
+                ? `<a href="${app.url}" target="_blank" rel="noopener noreferrer"
+                     class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition-colors">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    Abrir Online
+                  </a>`
+                : `<a href="https://wa.me/5522998311025?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                     class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-xs font-semibold text-cyan-300 transition-colors">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    Consultar
+                  </a>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => openAppModal(btn.getAttribute('data-open')));
+      });
+    }
+
+    // =========================================================================
+    // RENDER: APP DETAIL MODAL
+    // =========================================================================
+    function openAppModal(id) {
+      const app = APPS.find(a => a.id === id);
+      if (!app) return;
+      const modal = document.getElementById('appModal');
+      const body = document.getElementById('modalBody');
+      const acc = ACCENT_MAP[app.accent] || ACCENT_MAP.cyan;
+      const waMsg = encodeURIComponent(`Olá, Emerson! Vi os detalhes do *${app.name}* no site da E IA Systems e gostaria de saber mais.`);
+
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-4 mb-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${acc.iconBg}">
+              <i data-lucide="${app.icon}" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-slate-400 font-medium">${app.category}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${STATUS_BADGE[app.status]}">${app.status}</span>
+              </div>
+              <h3 id="modalTitle" class="font-heading font-extrabold text-2xl text-white">${app.name}</h3>
+            </div>
+          </div>
+          <button type="button" id="closeModalBtn" aria-label="Fechar"
+                  class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <p class="text-sm text-slate-300 leading-relaxed mb-5">${app.shortDesc}</p>
+
+        <div class="rounded-xl bg-purple-950/40 border border-purple-500/30 p-3.5 mb-5 flex items-start gap-2.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+          <div class="text-xs text-slate-200"><strong class="text-amber-300">Licenciamento:</strong> ${app.license}</div>
+        </div>
+
+        <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-cyan-300 mb-3">Principais recursos implementados</h4>
+        <ul class="space-y-2 mb-6">
+          ${app.features.map(f => `
+            <li class="flex items-start gap-2.5 text-sm text-slate-200">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>${f}</span>
+            </li>
+          `).join('')}
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+          ${app.url
+            ? `<a href="${app.url}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                Abrir Versão Online
+              </a>`
+            : ''
+          }
+          <a href="https://wa.me/5522998311025?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-emerald inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Falar no WhatsApp
+          </a>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.getElementById('closeModalBtn').addEventListener('click', closeAppModal);
+      lucide.createIcons();
+    }
+
+    function closeAppModal() {
+      document.getElementById('appModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // RENDER: LICENSE FLOW
+    // =========================================================================
+    function renderLicenseFlow() {
+      const stepsEl = document.getElementById('licenseSteps');
+      const detailEl = document.getElementById('licenseStepDetail');
+
+      stepsEl.innerHTML = LICENSE_STEPS.map((s, idx) => {
+        const active = idx === activeLicenseStep;
+        return `<button type="button" data-lstep="${idx}"
+          class="text-left rounded-xl p-4 border transition-all ${
+            active
+              ? 'bg-gradient-to-br from-purple-900/60 to-cyan-950/60 border-cyan-400/60 shadow-lg shadow-purple-950/50'
+              : 'bg-[#0A101D]/60 border-white/10 hover:border-white/25'
+          }">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold ${active ? 'bg-cyan-400 text-[#0A101D]' : 'bg-white/10 text-slate-300'}">${s.step}</span>
+            <i data-lucide="${s.icon}" class="w-4 h-4 ${active ? 'text-emerald-400' : 'text-slate-500'}"></i>
+          </div>
+          <div class="font-heading font-bold text-sm text-white">${s.title}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${s.subtitle}</div>
+        </button>`;
+      }).join('');
+
+      const cur = LICENSE_STEPS[activeLicenseStep];
+      detailEl.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="font-heading font-bold text-base text-cyan-300">${cur.detailTitle}</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">${cur.detailText}</p>
+        </div>
+        <div class="shrink-0">
+          <a href="https://wa.me/5522998311025?text=Ol%C3%A1!%20Gostaria%20de%20uma%20chave%20de%20ativa%C3%A7%C3%A3o%20para%20os%20sistemas%20E%20IA%20Systems." target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition-colors whitespace-nowrap">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            Solicitar Chave
+          </a>
+        </div>
+      `;
+
+      stepsEl.querySelectorAll('[data-lstep]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLicenseStep = Number(btn.getAttribute('data-lstep'));
+          renderLicenseFlow();
+          lucide.createIcons();
+        });
+      });
+    }
+
+    // =========================================================================
+    // RENDER: INTERACTIVE RECOMMENDER
+    // =========================================================================
+    function renderRecommender() {
+      const segEl = document.getElementById('segmentButtons');
+      const resEl = document.getElementById('recommenderResult');
+
+      segEl.innerHTML = SEGMENTS.map(seg => {
+        const active = seg.id === activeSegment;
+        return `<button type="button" data-seg="${seg.id}"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+            active
+              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60'
+              : 'bg-white/5 text-slate-300 border-white/10 hover:border-white/25 hover:text-white'
+          }">${seg.label}</button>`;
+      }).join('');
+
+      const cur = SEGMENTS.find(s => s.id === activeSegment) || SEGMENTS[0];
+      const app = APPS.find(a => a.id === cur.appId) || APPS[0];
+      const waMsg = encodeURIComponent(`Olá, Emerson! Meu segmento é "${cur.label}" e vi a recomendação do sistema *${app.name}* no site.`);
+
+      resEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Sistema recomendado</span>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="${app.icon}" class="w-6 h-6 text-cyan-300"></i>
+              <h3 class="font-heading font-extrabold text-2xl text-white">${app.name}</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">${cur.reason}</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+            <button type="button" id="recDetailsBtn" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition-colors whitespace-nowrap">
+              Ver Ficha
+            </button>
+            <a href="${app.url ? app.url : 'https://wa.me/5522998311025?text=' + waMsg}" target="_blank" rel="noopener noreferrer"
+               class="btn-emerald inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold text-white whitespace-nowrap">
+              <i data-lucide="${app.url ? 'external-link' : 'message-circle'}" class="w-3.5 h-3.5"></i>
+              ${app.url ? 'Testar Online' : 'Pedir no Zap'}
+            </a>
+          </div>
+        </div>
+      `;
+
+      segEl.querySelectorAll('[data-seg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSegment = btn.getAttribute('data-seg');
+          renderRecommender();
+          lucide.createIcons();
+        });
+      });
+
+      document.getElementById('recDetailsBtn').addEventListener('click', () => openAppModal(app.id));
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Populate Contact Select
+      const sel = document.getElementById('cSystem');
+      sel.innerHTML = APPS.map(a => `<option value="${a.name}">${a.name} (${a.category})</option>`).join('') +
+                      `<option value="Projeto sob medida">Projeto sob medida / Consultoria</option>`;
+
+      renderSfTabs();
+      renderFilters();
+      renderApps();
+      renderLicenseFlow();
+      renderRecommender();
+      lucide.createIcons();
+
+      // Search input
+      const searchInput = document.getElementById('appSearch');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderApps();
+        lucide.createIcons();
+      });
+
+      document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+        activeCategory = 'Todos';
+        searchQuery = '';
+        searchInput.value = '';
+        renderFilters();
+        renderApps();
+        lucide.createIcons();
+      });
+
+      // Mobile Menu
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
+      });
+
+      // Modal close on backdrop or Esc
+      document.getElementById('appModal').addEventListener('click', (e) => {
+        if (e.target.id === 'appModal') closeAppModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAppModal();
+      });
+
+      // Contact form -> WhatsApp
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const sys = document.getElementById('cSystem').value;
+        const msg = document.getElementById('cMsg').value.trim();
+        const text = `Olá, Emerson! Meu nome é ${name}.\nInteresse: *${sys}*${msg ? '\n\n' + msg : ''}`;
+        const url = `https://wa.me/5522998311025?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('Abrindo conversa no WhatsApp...');
+      });
+    });
+  </script>
+</body>
+</html>
